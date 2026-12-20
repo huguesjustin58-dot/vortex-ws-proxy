@@ -55,7 +55,7 @@ function safeEqual(a, b) {
 function authorized(req) {
   if (!PROXY_TOKEN) return true;
   const supplied = req.headers['x-vortex-token'] ||
-    (req.headers.authorization || '').replace(/^Bearer\\s+/i, '');
+    (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
   return typeof supplied === 'string' && safeEqual(supplied, PROXY_TOKEN);
 }
 
@@ -78,7 +78,7 @@ const server = http.createServer((req, res) => {
 
 server.on('upgrade', (req, socket, head) => {
   if (!authorized(req)) {
-    socket.write('HTTP/1.1 401 Unauthorized\\r\\nConnection: close\\r\\n\\r\\n');
+    socket.write('HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n');
     socket.destroy();
     return;
   }
@@ -87,14 +87,14 @@ server.on('upgrade', (req, socket, head) => {
   try {
     pathname = new URL(req.url, 'http://localhost').pathname;
   } catch {
-    socket.write('HTTP/1.1 400 Bad Request\\r\\nConnection: close\\r\\n\\r\\n');
+    socket.write('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n');
     socket.destroy();
     return;
   }
 
   const upstreamAddress = routes.get(pathname);
   if (!upstreamAddress) {
-    socket.write('HTTP/1.1 404 Not Found\\r\\nConnection: close\\r\\n\\r\\n');
+    socket.write('HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n');
     socket.destroy();
     return;
   }
@@ -142,14 +142,14 @@ server.on('upgrade', (req, socket, head) => {
   });
 
   upstream.once('unexpected-response', (_request, response) => {
-    socket.write(`HTTP/1.1 ${response.statusCode || 502} Bad Gateway\\r\\nConnection: close\\r\\n\\r\\n`);
+    socket.write(`HTTP/1.1 ${response.statusCode || 502} Bad Gateway\r\nConnection: close\r\n\r\n`);
     socket.destroy();
     closeBoth(1011, 'Upstream rejected handshake');
   });
 
   upstream.once('error', () => {
     if (!socket.destroyed) {
-      socket.write('HTTP/1.1 502 Bad Gateway\\r\\nConnection: close\\r\\n\\r\\n');
+      socket.write('HTTP/1.1 502 Bad Gateway\r\nConnection: close\r\n\r\n');
       socket.destroy();
     }
     closeBoth(1011, 'Upstream connection failed');
