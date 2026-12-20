@@ -14,6 +14,6 @@ steps:
       - --platform=managed
       - --port=8080
       - --timeout=3600
-      - --set-env-vars=ROUTES_JSON={"\\/revendeur1":"ws:\\/\\/156.67.101.98:10000\\/revendeur1","\\/revendeur2":"ws:\\/\\/77.216.151.82:10000\\/revendeur2"}
+      - '--set-env-vars=^@^ROUTES_JSON={"\/revendeur1":"ws://156.67.101.98:10000/revendeur1","\/revendeur2":"ws://77.216.151.82:10000/revendeur2"}'
 images:
   - gcr.io/$PROJECT_ID/vortex-ws-proxy:$COMMIT_SHA
